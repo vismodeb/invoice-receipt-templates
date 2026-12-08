@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Invoice - Auction</title>
+    <style>
+      /* google fonts */
+      @import url('https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+      :root {
+        --ink: #0d1b35;
+        --blue: #1554a4;
+        --line: #d3d6da;
+        --muted: #666;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #282828;
+        color: var(--ink);
+        font-family: "Fira Sans", sans-serif;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+      .main{
+        width: 211mm;
+        min-height: 297mm;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 25px;
+        background: #f2f2f2;
+      }
+
+      .page {
+        background: #fff;
+        padding: 16mm 15mm 7mm;
+      }
+
+      table {
+        border-spacing: 0;
+      }
+
+      .page-layout,
+      .layout-table,
+      .header-table,
+      .party-table,
+      .items,
+      .totals-layout,
+      .totals,
+      .signature-table,
+      .footer-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+
+      .page-layout {
+        min-height: 268mm;
+      }
+
+      .page-layout > tbody > tr > td {
+        padding: 0;
+        vertical-align: top;
+      }
+
+      .page-layout > tbody > tr > td.page-header {
+        padding-bottom: 20mm;
+      }
+
+      .page-flex-space {
+        height: 100%;
+      }
+
+      .page-footer {
+        vertical-align: bottom !important;
+      }
+
+      .logo {
+        font-size: 30px;
+        line-height: 1;
+        font-weight: 700;
+        color: #050505;
+        font-family: "Montserrat", sans-serif;
+      }
+
+      .logo span,
+      .footer-logo span {
+        color: var(--blue);
+      }
+
+      .align-right {
+        text-align: right;
+      }
+
+      .align-center {
+        text-align: center;
+      }
+
+      .strong {
+        font-weight: 700;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .top {
+        vertical-align: top;
+      }
+
+      .header-table td {
+        vertical-align: top;
+      }
+
+      .party-table td {
+        vertical-align: top;
+      }
+
+      .party-table td:first-child {
+        padding-right: 12mm;
+        font-weight: 500;
+      }
+
+      .party-table td:last-child {
+        padding-left: 12mm;
+        font-weight: 500;
+      }
+
+      .party-table h3 {
+        margin: 0 0 3px;
+        font-size: 12px;
+      }
+
+      .party-table p {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .doc-title {
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 12px;
+      }
+
+      .exhibition-table {
+        width: 100%;
+        margin: 12mm 0 0;
+        border-collapse: collapse;
+      }
+
+      .exhibition-table td {
+        font-size: 18px;
+        font-weight: 400;
+        overflow-wrap: anywhere;
+        font-family: "Montserrat", sans-serif;
+      }
+
+      .items {
+        margin-top: 15mm;
+      }
+
+      .items th {
+        font-size: 12px;
+        line-height: 1.22;
+        font-weight: 700;
+        text-align: left;
+        vertical-align: bottom;
+        padding: 0 2.2mm 4mm;
+        border-bottom: 1px solid var(--line);
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: normal;
+      }
+
+      .items td {
+        font-size: 12px;
+        line-height: 1.35;
+        vertical-align: middle;
+        padding: 3mm 2.2mm;
+        border-bottom: 1px solid var(--line);
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: normal;
+      }
+
+      .items th:first-child,
+      .items td:first-child {
+        padding-left: 0;
+      }
+
+      .items th:last-child,
+      .items td:last-child {
+        padding-right: 0;
+      }
+
+      .items .num {
+        text-align: right;
+      }
+      .items .center_wrap{
+        display: inline-block;
+        text-align: center;
+      }
+      .items .text_nowrap{
+        white-space: nowrap;
+      }
+
+      .art {
+        width: 42mm;
+        height: 34mm;
+        object-fit: cover;
+        display: block;
+      }
+
+      .art-sm {
+        width: 16mm;
+        height: 13mm;
+        object-fit: cover;
+        display: block;
+        max-width: 100%;
+      }
+
+      .totals-layout {
+        margin-top: 5mm;
+        border-bottom: 1px solid var(--line);
+      }
+      .totals-layout .total-cell{
+        padding-bottom: 5mm;
+        width: 190px;
+      }
+
+      .totals-layout > .spacer {
+        width: auto;
+      }
+
+      .totals-layout > .total-cell {
+        width: 70mm;
+        vertical-align: top;
+      }
+
+      .totals th,
+      .totals td {
+        padding: 1.5mm 0;
+      }
+
+      .totals th {
+        text-align: left;
+        font-weight: 700;
+      }
+
+      .totals td {
+        text-align: right;
+        overflow-wrap: anywhere;
+      }
+
+      .totals .grand th,
+      .totals .grand td {
+        font-weight: 700;
+      }
+
+      .signature-table {
+        margin-top: 8mm;
+        border-top: 1px solid var(--line);
+      }
+
+      .signature-table td {
+        padding-top: 4mm;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+      }
+
+      .signature-table td:last-child {
+        text-align: right;
+      }
+
+      .footer-space {
+        height: 0;
+      }
+
+      .footer-table {
+        font-size: 12px;
+        text-align: center;
+        color: #374358;
+      }
+
+      .footer-logo {
+        padding-top: 8mm;
+        font-size: 18px;
+        line-height: 1;
+        font-weight: 700;
+        color: #050505;
+        font-family: "Montserrat", sans-serif;
+      }
+
+      @media print {
+        html,
+        body {
+          background: #fff;
+        }
+
+        .page {
+          margin: 0;
+          width: 211mm;
+          min-height: 297mm;
+          box-shadow: none;
+        }
+
+        thead {
+          display: table-header-group;
+        }
+
+        tfoot {
+          display: table-footer-group;
+        }
+
+        tr {
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        .items,
+        .totals,
+        .header-table,
+        .party-table,
+        .footer-table {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="main">
+      <div class="page">
+        <table class="page-layout">
+          <tbody>
+            <tr>
+              <td class="page-header">
+                <table class="header-table">
+                  <tr>
+                    <td>
+                      <div class="logo">HOLD<span>ART</span></div>
+                    </td>
+                    <td class="align-right">
+                      <div class="strong">Company Name</div>
+                      <div class="muted">Company Address 1</div>
+                      <div class="muted">Company Address 2</div>
+                      <div class="muted">Company Address 1</div>
+                      <div class="muted">Company Phone Number</div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td class="page-content">
+                <table class="party-table">
+                  <colgroup>
+                    <col width="58%" />
+                    <col width="42%" />
+                  </colgroup>
+                  <tr>
+                    <td>
+                      <h3>Issued to:</h3>
+                      <p>Client Name</p>
+                      <p>Client Address 1</p>
+                      <p>Client Address 2</p>
+                      <p>Client Email Address</p>
+                      <p>Client Phone Number</p>
+                    </td>
+                    <td class="align-right">
+                      <h3>Invoice</h3>
+                      <p>Invoice Number</p>
+                      <p>06 June 2026</p>
+                    </td>
+                  </tr>
+                </table>
+                <table class="exhibition-table">
+                  <tr>
+                    <td>
+                      <b>Exhibition Name</b>
+                    </td>
+                  </tr>
+                </table>
+                <table class="items">
+                  <colgroup>
+                    <col width="10%" />
+                    <col width="10%" />
+                    <col width="20%" />
+                    <col width="15%" />
+                    <col width="15%" />
+                    <col width="15%" />
+                    <col width="15%" />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th>Artwork</th>
+                      <th>Lot</th>
+                      <th>Artwork Details</th>
+                      <th class="num">
+                        <span class="center_wrap">Hammer <br /> price (USD)</span>
+                      </th>
+                      <th class="num">
+                      <span class="center_wrap text_nowrap">Buyer's <br /> premium (%)</span>
+                    </th>
+                      <th class="num">
+                      <span class="center_wrap text_nowrap">Buyer's <br /> premium (USD)</span>
+                    </th>
+                      <th class="num">
+                      <span class="center_wrap">Amount (USD)</span>
+                    </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Repeat this TR for each item -->
+                    <tr>
+                      <td>
+                        <img
+                          class="art-sm"
+                          src="assets/images/artwork.jpg"
+                          alt="{{item_title}}"
+                        />
+                      </td>
+                      <td>Lot #</td>
+                      <td>Description</td>
+                      <td class="num">$6,000.00</td>
+                      <td class="num">18%</td>
+                      <td class="num">$300.00</td>
+                      <td class="num">$5,700.00</td>
+                    </tr>
+                    <!-- /Repeat -->
+                    <tr>
+                      <td>
+                        <img
+                          class="art-sm"
+                          src="assets/images/artwork.jpg"
+                          alt="{{item_title}}"
+                        />
+                      </td>
+                      <td>Lot #</td>
+                      <td>Description</td>
+                      <td class="num">$25,000.00</td>
+                      <td class="num">18%</td>
+                      <td class="num">$1,250.00</td>
+                      <td class="num">$23,750.00</td>
+                    </tr>
+                    <!-- /Repeat -->
+                    <tr>
+                      <td>
+                        <img
+                          class="art-sm"
+                          src="assets/images/artwork.jpg"
+                          alt="{{item_title}}"
+                        />
+                      </td>
+                      <td>Lot #</td>
+                      <td>Description</td>
+                      <td class="num">$32,000.00</td>
+                      <td class="num">18%</td>
+                      <td class="num">$1,600.00</td>
+                      <td class="num">$30,400.00</td>
+                    </tr>
+                    <!-- /Repeat -->
+                    <tr>
+                      <td>
+                        <img
+                          class="art-sm"
+                          src="assets/images/artwork.jpg"
+                          alt="{{item_title}}"
+                        />
+                      </td>
+                      <td>Lot #</td>
+                      <td>Description</td>
+                      <td class="num">$22,000.00</td>
+                      <td class="num">18%</td>
+                      <td class="num">$1,100.00</td>
+                      <td class="num">$20,900.00</td>
+                    </tr>
+                    <!-- /Repeat -->
+                  </tbody>
+                </table>
+                <table class="totals-layout">
+                  <tr>
+                    <td class="spacer"></td>
+                    <td class="total-cell">
+                      <table class="totals">
+                        <tr>
+                          <th>Subtotal</th>
+                          <td>$80,750.00</td>
+                        </tr>
+                        <tr>
+                          <th>VAT</th>
+                          <td>$0.00</td>
+                        </tr>
+                        <tr class="grand">
+                          <th>Total</th>
+                          <td>$80,750.00</td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td class="page-flex-space"></td>
+            </tr>
+            <tr>
+              <td class="page-footer">
+                <table class="footer-table">
+                  <tr>
+                    <td>
+                      TRN: Number | Trade License No.: Number | Registration No.:
+                      Number
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="footer-logo">HOLD<span>ART</span></td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>
