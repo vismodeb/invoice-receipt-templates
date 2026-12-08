@@ -58,7 +58,7 @@ without external frameworks or JavaScript dependencies.
 | Seller Premium Receipt | Receipt with seller premium details |
 | Commission Receipt | Receipt displaying commission details |
 
-## Project Preview
+<!-- ## Project Preview
 
 ### Artwork Invoice
 
@@ -78,7 +78,7 @@ without external frameworks or JavaScript dependencies.
 
 ### Commission Receipt
 
-![Commission Receipt](screenshots/commission-receipt.png)
+![Commission Receipt](screenshots/commission-receipt.png) -->
 
 ## Getting Started
 
